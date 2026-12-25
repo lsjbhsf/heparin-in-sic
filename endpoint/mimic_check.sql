@@ -1,0 +1,2 @@
+-- v2.1.0
+COPY (SELECT b.stay_id,b.days_to_death AS db_death,b.days_to_discharge AS db_discharge,b.days_to_bleeding AS db_bleed,b.outcome_mort_28d AS db_flag,a.hospital_expire_flag AS hospital_death,0 AS hospital_status_conflict,extract(epoch from (a.deathtime-b.t0))/86400 AS signed_death,extract(epoch from (a.dischtime-b.t0))/86400 AS signed_discharge FROM sic_rebuild.tte_master_dataset b JOIN mimiciv_icu.icustays c ON b.stay_id=c.stay_id JOIN mimiciv_hosp.admissions a ON c.hadm_id=a.hadm_id) TO STDOUT WITH CSV HEADER;
